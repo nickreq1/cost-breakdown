@@ -1,0 +1,189 @@
+/* ── App layout ── */
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px 48px;
+  box-sizing: border-box;
+}
+
+.app-header {
+  text-align: center;
+  padding: 40px 0 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+
+.app-header h1 {
+  font-size: 36px;
+  letter-spacing: -0.5px;
+  margin: 0 0 10px;
+}
+
+.app-header p {
+  color: var(--text);
+  font-size: 16px;
+}
+
+/* ── Two-column grid ── */
+.calculator-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+
+  @media (max-width: 800px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  h2 {
+    font-size: 20px;
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+/* ── Input fields ── */
+.field-group {
+  margin-bottom: 24px;
+
+  h3 {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text);
+    margin: 0 0 12px;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+
+  label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-h);
+    margin-bottom: 5px;
+  }
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+
+  &:focus-within {
+    box-shadow: 0 0 0 2px var(--accent-border);
+    border-color: var(--accent);
+  }
+}
+
+.input-prefix {
+  padding: 0 10px;
+  background: var(--code-bg);
+  color: var(--text);
+  font-size: 14px;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid var(--border);
+  user-select: none;
+}
+
+.input-wrapper input {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 15px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-h);
+  width: 0;
+  min-width: 0;
+}
+
+/* ── Reset button ── */
+.reset-btn {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    background: var(--accent-bg);
+    box-shadow: var(--shadow);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ── Results table ── */
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+
+  td {
+    padding: 9px 4px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-h);
+  }
+
+  td:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.section-header td {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  padding-top: 18px;
+  padding-bottom: 6px;
+  border-bottom: none;
+}
+
+.section-divider td {
+  border-bottom: 2px solid var(--border);
+  padding: 0;
+}
+
+.result-highlight td {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent);
+  padding-top: 14px;
+}
