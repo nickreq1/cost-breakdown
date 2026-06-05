@@ -44,28 +44,11 @@ Output is placed in the `dist/` folder. The contents of `dist/` can be deployed 
 
 ### GitHub Pages
 
-1. In `vite.config.js`, set the `base` option to your repository name:
+This repository is configured for automatic deployment to GitHub Pages via GitHub Actions.
 
-   ```js
-   export default defineConfig({
-     base: '/cost-breakdown/',
-     plugins: [react()],
-   })
-   ```
-
-2. Build the project:
-
-   ```bash
-   npm run build
-   ```
-
-3. Deploy the `dist/` folder to the `gh-pages` branch (e.g. using [gh-pages](https://www.npmjs.com/package/gh-pages)):
-
-   ```bash
-   npx gh-pages -d dist
-   ```
-
-4. Enable GitHub Pages in your repository settings, pointing to the `gh-pages` branch.
+1. Push changes to the `main` branch.
+2. In GitHub, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. The workflow at `.github/workflows/deploy-pages.yml` will build (`npm ci && npm run build`) and deploy `dist/` automatically.
 
 ### Netlify / Vercel / Cloudflare Pages
 
